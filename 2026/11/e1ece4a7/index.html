@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？ | lz9527</title><meta name="author" content="lz9527"><meta name="copyright" content="lz9527"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="用 OSS 文件和 MySQL 业务表演示两种定时接入方式，讲清日期筛选、字段映射和按天覆盖。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？">
+<meta property="og:url" content="https://lz1219.github.io/2026/11/e1ece4a7/index.html">
+<meta property="og:site_name" content="lz9527">
+<meta property="og:description" content="用 OSS 文件和 MySQL 业务表演示两种定时接入方式，讲清日期筛选、字段映射和按天覆盖。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://lz1219.github.io/config/img/post/database-cover.jpg">
+<meta property="article:published_time" content="2026-11-25T16:05:00.000Z">
+<meta property="article:modified_time" content="2026-11-26T08:35:53.104Z">
+<meta property="article:author" content="lz9527">
+<meta property="article:tag" content="DataWorks">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="医保结算">
+<meta property="article:tag" content="数据集成">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://lz1219.github.io/config/img/post/database-cover.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？",
+  "url": "https://lz1219.github.io/2026/11/e1ece4a7/",
+  "image": "https://lz1219.github.io/config/img/post/database-cover.jpg",
+  "datePublished": "2026-11-25T16:05:00.000Z",
+  "dateModified": "2026-11-26T08:35:53.104Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lz9527",
+      "url": "https://lz1219.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://lz1219.github.io/2026/11/e1ece4a7/index.html"><link rel="preconnect"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.1"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/pagefind/pagefind.js","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.0',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/config/css/mycolor.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lz9527" type="application/atom+xml">
+</head><body><div class="bg-animation" id="web_bg" style="background-color: #efefef;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/config/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">53</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/local-tools/"><i class="fa-fw fas fa-wrench"></i><span> 工具箱</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/jiangshan-xingzhi/"><i class="fa-fw fas fa-scroll"></i><span> 江山行止</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 读书</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/config/img/post/database-cover.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lz9527</span></a><a class="nav-page-title" href="/"><span class="site-name">DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/local-tools/"><i class="fa-fw fas fa-wrench"></i><span> 工具箱</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/jiangshan-xingzhi/"><i class="fa-fw fas fa-scroll"></i><span> 江山行止</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 读书</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-25T16:05:00.000Z" title="发表于 2026-11-26 00:05:00">2026-11-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-26T08:35:53.104Z" title="更新于 2026-11-26 16:35:53">2026-11-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container" data-pagefind-body><span data-pagefind-meta="title:DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？"></span><blockquote>
+<p>每天自动接入，先问上游怎么交数据。每天给一份文件，就在 OSS 按日期找文件。数据在业务表里，就让 DataWorks 按结算时间读表。两种方式都把同一天的明细写到 MaxCompute 的同一个日期分区。</p>
+</blockquote>
+<span id="more"></span>
+
+<p>第一篇用手动上传跑通了两笔虚构的医保结算。正式做日报时，最重要的约定变成「我从哪里拿完整的 11 月 24 日数据」。如果这个问题说清楚，之后从 CSV 换成数据库时，日报 SQL 仍然能继续算同一张明细表。</p>
+<p><img src="/config/img/dataworks/02-ingestion.png" alt="文件路线按日期从 OSS 读 CSV，数据库路线按结算时间从 MySQL 读表。选一条路线，将四个同名字段写到同一个日期分区"></p>
+<p>这里以 <strong>一天的完整明细</strong> 为单位。每天取某个结算日的全套记录，重跑时用同一天的全量记录覆盖同一个分区。宕机补数或收到迟到记录时，也按这个单位处理。只含当天新增几条的文件需要另行设计合并规则，才适合装进完整日报。两种接入方式是并列选项，同一个日期分区指定一个写入任务负责。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/dataworks/user-guide/data-integration-new-data-studio/">DataStudio 单表离线同步</a></p>
+<h2 id="1-接入前先确认三个约定"><a href="#1-接入前先确认三个约定" class="headerlink" title="1. 接入前先确认三个约定"></a>1. 接入前先确认三个约定</h2><table>
+<thead>
+<tr>
+<th>约定</th>
+<th>本系列约定</th>
+<th>可以怎么检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>行的粒度</td>
+<td>一行一笔已结算记录</td>
+<td><code>DEMO001</code>、<code>DEMO002</code> 各有一行</td>
+</tr>
+<tr>
+<td>当天的范围</td>
+<td>北京时间 00:00 起，到次日 00:00 前</td>
+<td>25 日零点归到 25 日</td>
+</tr>
+<tr>
+<td>收齐的标准</td>
+<td>整日文件已按约定交付，或源库数据已到约定的抽取时点</td>
+<td>查交付记录，核对行数和日期</td>
+</tr>
+</tbody></table>
+<p>把第一个节点的调度参数命名为 <code>bizdate</code>，取值配置成 <code>$bizdate</code>。在节点配置里用 <code>${bizdate}</code> 引用它。测试时传 <code>20261124</code>，正式调度通常取预期运行日期的前一天。第四篇会把调度日期和业务日期放在同一张图里说明。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/dataworks/user-guide/supported-formats-for-scheduling-parameters">调度参数</a></p>
+<h2 id="2-路线-A-·-每天收到-CSV-文件"><a href="#2-路线-A-·-每天收到-CSV-文件" class="headerlink" title="2. 路线 A · 每天收到 CSV 文件"></a>2. 路线 A · 每天收到 CSV 文件</h2><p><strong>文件放的位置和命名都固定下来。</strong> 例如在已配置的数据源 OSS 下，把 24 日的完整文件放在 <code>med-settlement/20261124/settlement.csv</code>。实际跑任务前，在接入测试里确认资源组能读这个路径。交付方确认该日的文件上传完成后，任务才能把它当作正式输入。</p>
+<p>在 DataStudio 新建单表离线同步节点，来源选 OSS，去向选 MaxCompute。从第一篇的 CSV 沿用这套配置。</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读取位置</td>
+<td><code>med-settlement/${bizdate}/settlement.csv</code></td>
+</tr>
+<tr>
+<td>文件格式</td>
+<td>CSV，UTF-8，英文逗号，跳过首行</td>
+</tr>
+<tr>
+<td>源列</td>
+<td>按原文件顺序读四列，类型用字符串</td>
+</tr>
+<tr>
+<td>目标</td>
+<td><code>med_settlement_raw</code>，分区 <code>ds=${bizdate}</code></td>
+</tr>
+<tr>
+<td>写入方式</td>
+<td>覆盖指定分区，检查映射只包含四个普通字段</td>
+</tr>
+</tbody></table>
+<p>OSS 读取按对象名或前缀匹配。给交付文件预留单独目录，测试时确认实际命中的只有这一份。补传中间文件和历史备份可以放到另外的目录，避免把两个版本一起读进去。脚本模式中可以对照 OSS Reader 的 <code>object</code>、<code>fileFormat</code>、<code>encoding</code>、<code>skipHeader</code> 参数。MaxCompute Writer 使用分区参数和 <code>truncate</code> 实现覆盖，覆盖清理和写入有先后顺序，同一分区的重跑应串行。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/dataworks/user-guide/oss-data-source">OSS 数据源</a> · <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/dataworks/user-guide/maxcompute-data-source">MaxCompute 写入分区</a></p>
+<p>如果是由同事手工导出 Excel，也可以保留这一步。等文件导出流程稳定后，在交接处固定生成 CSV。先比较文件内容，再检验结果。一次上传用的 Excel 与每日自动读取用的 CSV 可以采用同样的四列。</p>
+<h2 id="3-路线-B-·-数据已经在业务-MySQL"><a href="#3-路线-B-·-数据已经在业务-MySQL" class="headerlink" title="3. 路线 B · 数据已经在业务 MySQL"></a>3. 路线 B · 数据已经在业务 MySQL</h2><p>已有业务表时，让 DataWorks 在约定时点主动查询。先创建 MySQL 数据源，用资源组测试连通性，使用可读取演示表的账号。假定源表 <code>settlement_source</code> 提供 <code>settlement_id</code>、<code>settled_at</code>、<code>total_fee</code>、<code>fund_paid</code>，其中 <code>settled_at</code> 是按北京时间记录的 <code>DATETIME</code>，两个金额列是定点小数。将源端时间规范化为文件路线使用的文本格式。</p>
+<p>在 MySQL Reader 的高级脚本模式设置 <code>querySql</code>。下面是要放进该参数的查询内容。使用该参数后，选列与日期条件以这段查询为准。</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> settlement_id,</span><br><span class="line">       DATE_FORMAT(settled_at, <span class="string">&#x27;%Y-%m-%d %H:%i:%s&#x27;</span>) <span class="keyword">AS</span> settled_at,</span><br><span class="line">       <span class="built_in">CAST</span>(total_fee <span class="keyword">AS</span> <span class="type">CHAR</span>) <span class="keyword">AS</span> total_fee,</span><br><span class="line">       <span class="built_in">CAST</span>(fund_paid <span class="keyword">AS</span> <span class="type">CHAR</span>) <span class="keyword">AS</span> fund_paid</span><br><span class="line"><span class="keyword">FROM</span> settlement_source</span><br><span class="line"><span class="keyword">WHERE</span> settled_at <span class="operator">&gt;=</span> STR_TO_DATE(<span class="string">&#x27;$&#123;bizdate&#125;&#x27;</span>, <span class="string">&#x27;%Y%m%d&#x27;</span>)</span><br><span class="line">  <span class="keyword">AND</span> settled_at <span class="operator">&lt;</span> DATE_ADD(STR_TO_DATE(<span class="string">&#x27;$&#123;bizdate&#125;&#x27;</span>, <span class="string">&#x27;%Y%m%d&#x27;</span>), <span class="type">INTERVAL</span> <span class="number">1</span> <span class="keyword">DAY</span>);</span><br></pre></td></tr></table></figure>
+
+<p>左边的 <code>&gt;=</code> 包含 24 日零点，右边的 <code>&lt;</code> 把 25 日零点留给下一批。这样就不用猜一天的最后一秒能不能包含更小的时间精度。按源字段直接比较范围，也便于数据库利用时间索引。如果只需要向导模式，可以在源表侧提供同结构的报表视图，并在向导中配置对应过滤条件。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/dataworks/user-guide/mysql-data-source/">MySQL Reader 参数</a> · <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/dataworks/user-guide/network-connectivity-scheme">数据源连通性</a></p>
+<p>目标配置和文件路线一致。将查询结果的四列按顺序映射到明细表，写入 <code>ds=${bizdate}</code> 并开启该分区覆盖。测试前确认写入范围与读取范围使用同一个 <code>bizdate</code>。如果源表保存的是 UTC 时间，先和上游统一时间口径，并按对应的实际时刻换算过滤区间。本文的查询假定源表已经使用北京时间。</p>
+<h2 id="4-怎么知道跑对了？"><a href="#4-怎么知道跑对了？" class="headerlink" title="4. 怎么知道跑对了？"></a>4. 怎么知道跑对了？</h2><p>先分别确认来源。文件路线检查命中路径和表头。数据库路线把 <code>${bizdate}</code> 换成 <code>20261124</code> 后，用同样的日期范围确认能读到两笔。首次对照两条路线时，可以分开在测试环境跑两次并记录每次结果。日常调度只启用选定的那一条。</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="built_in">COUNT</span>(<span class="operator">*</span>) <span class="keyword">AS</span> raw_rows, <span class="built_in">MIN</span>(settled_at) <span class="keyword">AS</span> first_settlement,</span><br><span class="line">       <span class="built_in">MAX</span>(settled_at) <span class="keyword">AS</span> last_settlement</span><br><span class="line"><span class="keyword">FROM</span> med_settlement_raw</span><br><span class="line"><span class="keyword">WHERE</span> ds <span class="operator">=</span> <span class="string">&#x27;20261124&#x27;</span>;</span><br></pre></td></tr></table></figure>
+
+<p><strong>预期结果</strong>是 2 行，最早 09:30:00，最晚 14:20:00。用同一份完整来源再跑一次，应仍是两笔。若发现 25 日 00:00 的记录跑进 24 日，优先核对文件归属或查询的右侧边界。若结果为零，查任务日志和原始交付。等确认上游完整交齐后，再决定这是业务无记录，还是数据仍在路上。本教程用有记录的分区演练，空批次在第三篇作为异常拦下来。</p>
+<p>定时接入的任务日志能说明本次从哪里读、读到了多少、写到了哪里。把这三件事记录下来，接入有故障时就能从源头和分区核对。此时明细已经按天落好，下一篇就可以用数仓 SQL 把四列变成三个日报指标。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><p><a href="/2026/11/deadfd19/">一、文件导入</a> · <strong>二、自动接入</strong> · <a href="/2026/11/99d6b6e2/">三、加工日报</a> · <a href="/2026/11/f0080663/">四、任务调度</a> · <a href="/2026/11/6f94d5b4/">五、排查与补数</a> · <a href="/2026/11/798f447a/">六、回库与交付</a></p>
+<div style="display:none" aria-hidden="true"><span data-pagefind-weight="5">标签：MySQL DataWorks 医保结算 数据集成</span></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://lz1219.github.io">lz9527</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://lz1219.github.io/2026/11/e1ece4a7/">https://lz1219.github.io/2026/11/e1ece4a7/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://lz1219.github.io" target="_blank">lz9527</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/MySQL/">MySQL</a><a class="post-meta__tags" href="/tags/DataWorks/">DataWorks</a><a class="post-meta__tags" href="/tags/%E5%8C%BB%E4%BF%9D%E7%BB%93%E7%AE%97/">医保结算</a><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E9%9B%86%E6%88%90/">数据集成</a></div><div class="post-share"><div class="social-share" data-image="/config/img/post/database-cover.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/11/deadfd19/" title="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？"><img class="cover" src="/config/img/post/database-cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？</div></div><div class="info-2"><div class="info-item-1"> 一次上手只要四列、两笔虚构结算。把 CSV 或 Excel 导进 MaxCompute，亲眼查到这两行，就知道 DataWorks 接到的是什么，以及数据最后落在哪里。    院内经办人员问「昨天医保结算了几笔，基金付了多少钱？」假设你收到的是一份 Excel，也可能已经能从业务系统查到一张表。第一次拿到数据，最容易卡在第一步。到底是上传文件，还是要先写接口？ 临时验证用文件导入。每天都要处理时，就让 DataWorks 定时从约好的文件位置或业务库读取。 两条路最后都可以写进 MaxCompute 的同一张结算明细表。  这里的三个位置可以看成一次交接。业务库或文件是明细的出处。DataWorks负责导入、同步和安排后续任务。MaxCompute接收表数据，后续也在这里运行 SQL。你在 DataWorks 控制台发起导入，完成后可以查 MaxCompute 的目标表。 上传数据 · 在 DataWorks 使用 MaxCompute 1. 先说清一行数据代表什么本系列把一行定义为一笔已结算记录。结算单号是这一笔的标识。一笔结算如果有好几条收费项目，那是另一张表的粒度。把收费...</div></div></div></a><a class="pagination-related" href="/2026/11/99d6b6e2/" title="DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？"><img class="cover" src="/config/img/post/database-cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？</div></div><div class="info-2"><div class="info-item-1"> 两笔结算如何变成一行日报？先检查单号、时间和金额，再数有几笔、把两列金额分别相加。24 日这两行的预期结果是 2 笔、总费用 200 元、基金支付 140 元。    明细进了 MaxCompute，财务仍然拿不到一眼就能看的数字。第三篇把「逐笔存」变成「每天一行」，中间加一道数据检查。只要同一天的单号重复，或金额被带成空值，就先查清楚再发日报。直接求和，很容易把重复单号算两次，或把缺失金额漏过去。  1. 先定日报里的三个数字假设 med_settlement_raw 的 ds=20261124 分区已经有第一篇的两笔数据。我们把汇总粒度定为整个示例机构一天一行。日报日期按结算时间，一笔记录以结算单号识别。这套数据只有已结算的正向记录，时间使用北京时间，金额固定为元和两位小数。    日报字段 算法 24 日预期结果    settlement_count 通过校验后数行 2   total_fee 加总每笔的总费用 200.00   fund_paid 加总每笔的基金支付 140.00   这个口径先解决最小需求。上线前，和业务一起确认同一结算单在更正、撤销和冲正后怎么计，...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/11/798f447a/" title="DataWorks 医保结算图解实战（六）｜日报算好后，怎么给院内系统用？"><img class="cover" src="/config/img/post/database-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-26</div><div class="info-item-2">DataWorks 医保结算图解实战（六）｜日报算好后，怎么给院内系统用？</div></div><div class="info-2"><div class="info-item-1"> 已经有院内系统时，可以让 DataWorks 每天把算好的日报同步回院内 MySQL。后台按日期查自己的报表表，再按需要展示页面或提供 API。    MaxCompute 已经算出一天一行的日报。经办人员想每天看趋势，财务想拿一份对账文件，院内系统则希望从自己的库查到结果。它们读的内容可以一样，适合的交付方式取决于谁来用、怎么用。  1. 用回库配合已有系统回库前先给目标定好职责。源业务系统负责记录每笔医保结算。MaxCompute 根据明细计算日报。院内 MySQL 的报表表接收汇总结果，供后台按日期查询。即便源和目标都是同一个 MySQL 实例，也给报表表独立的表名和权限。 这个例子只回写当天的一行，包括日期、笔数、总费用和基金支付。院内系统可以安排自己的访问权限和页面展示。回库任务的周期决定本地数据什么时候更新。补算历史时，回写任务也需要执行一次，才能把 MaxCompute 的新结果送到院内库。  2. 在自有 MySQL 建日报表下面以 MySQL 8.0、单机构每日一行为例。在专用报表库执行建表。report_date 作为主键，查询一个日期只会查到一条。以后若需...</div></div></div></a><a class="pagination-related" href="/2026/11/deadfd19/" title="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？"><img class="cover" src="/config/img/post/database-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-26</div><div class="info-item-2">DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？</div></div><div class="info-2"><div class="info-item-1"> 一次上手只要四列、两笔虚构结算。把 CSV 或 Excel 导进 MaxCompute，亲眼查到这两行，就知道 DataWorks 接到的是什么，以及数据最后落在哪里。    院内经办人员问「昨天医保结算了几笔，基金付了多少钱？」假设你收到的是一份 Excel，也可能已经能从业务系统查到一张表。第一次拿到数据，最容易卡在第一步。到底是上传文件，还是要先写接口？ 临时验证用文件导入。每天都要处理时，就让 DataWorks 定时从约好的文件位置或业务库读取。 两条路最后都可以写进 MaxCompute 的同一张结算明细表。  这里的三个位置可以看成一次交接。业务库或文件是明细的出处。DataWorks负责导入、同步和安排后续任务。MaxCompute接收表数据，后续也在这里运行 SQL。你在 DataWorks 控制台发起导入，完成后可以查 MaxCompute 的目标表。 上传数据 · 在 DataWorks 使用 MaxCompute 1. 先说清一行数据代表什么本系列把一行定义为一笔已结算记录。结算单号是这一笔的标识。一笔结算如果有好几条收费项目，那是另一张表的粒度。把收费...</div></div></div></a><a class="pagination-related" href="/2026/11/99d6b6e2/" title="DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？"><img class="cover" src="/config/img/post/database-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-26</div><div class="info-item-2">DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？</div></div><div class="info-2"><div class="info-item-1"> 两笔结算如何变成一行日报？先检查单号、时间和金额，再数有几笔、把两列金额分别相加。24 日这两行的预期结果是 2 笔、总费用 200 元、基金支付 140 元。    明细进了 MaxCompute，财务仍然拿不到一眼就能看的数字。第三篇把「逐笔存」变成「每天一行」，中间加一道数据检查。只要同一天的单号重复，或金额被带成空值，就先查清楚再发日报。直接求和，很容易把重复单号算两次，或把缺失金额漏过去。  1. 先定日报里的三个数字假设 med_settlement_raw 的 ds=20261124 分区已经有第一篇的两笔数据。我们把汇总粒度定为整个示例机构一天一行。日报日期按结算时间，一笔记录以结算单号识别。这套数据只有已结算的正向记录，时间使用北京时间，金额固定为元和两位小数。    日报字段 算法 24 日预期结果    settlement_count 通过校验后数行 2   total_fee 加总每笔的总费用 200.00   fund_paid 加总每笔的基金支付 140.00   这个口径先解决最小需求。上线前，和业务一起确认同一结算单在更正、撤销和冲正后怎么计，...</div></div></div></a><a class="pagination-related" href="/2026/11/6f94d5b4/" title="DataWorks 医保结算图解实战（五）｜日报少了一笔，怎么查怎么补？"><img class="cover" src="/config/img/post/database-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-26</div><div class="info-item-2">DataWorks 医保结算图解实战（五）｜日报少了一笔，怎么查怎么补？</div></div><div class="info-2"><div class="info-item-1"> 24 日的日报显示 2 笔，上游核对后说当天有 3 笔。先用结算单号找到断点，再从那一步向下补。这样能修正 24 日，并且让 MySQL、看板和接口都读到同一版数字。    假设你在 26 日核对医保结算，才收到结算单 DEMO003。它的结算时间是 24 日 23:50:00，总费用 40 元，基金支付 25 元。结算时间决定日报归属，记录到达的时间决定你什么时候发现它。所以应该修 24 日的日报。 1DEMO003,2026-11-24 23:50:00,40.00,25.00  补入后的手算结果是 3 笔、240.00 元、165.00 元。从初次计算的 2 笔、200.00 元、140.00 元出发，加这一笔正好能对上。带着这个预期查起来，比先看「任务成功」更容易判断问题。 1. 带着一个单号往下查 第一步回到来源。文件路线请上游提供 24 日修正后的整日文件，核对 DEMO001、DEMO002、DEMO003 都在。业务库路线用第二篇的日期条件确认三笔都能读到。只收到迟到的那一行时，先将它补进 24 日完整来源，后续才使用按日覆盖的接入任务。 第二步检查 MaxCo...</div></div></div></a><a class="pagination-related" href="/2026/11/f0080663/" title="DataWorks 医保结算图解实战（四）｜为什么今天凌晨跑的是昨天的数据？"><img class="cover" src="/config/img/post/database-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-26</div><div class="info-item-2">DataWorks 医保结算图解实战（四）｜为什么今天凌晨跑的是昨天的数据？</div></div><div class="info-2"><div class="info-item-1"> 11 月 25 日凌晨 02:00，任务该处理 11 月 24 日的结算。这是因为做日报要先等 24 日过完。调度系统把「什么时候跑」和「处理哪一天」分开记录。    读到这一步，你已经有接入、校验和汇总的逻辑。现在要把它们变成每天自动跑的任务。举个常见的事故。时钟已经到 02:00，同步任务还在等文件。如果汇总任务只按 02:10 的时钟触发，它有可能看见旧数据或空分区。给两个任务连上依赖，汇总才知道该等谁完成。  1. 先把三个时间分清楚   你看到的时间 例子 它回答什么    结算时间 11 月 24 日 14:20:00 这一笔发生在哪天   业务日期 11 月 24 日，参数为 20261124 整批要处理哪天   定时时间 11 月 25 日 02:00 调度计划什么时候开始   实际开始运行的时刻可能晚于定时时间，比如上游没交文件或资源组还在排队。即便这批延迟到 25 日 09:00 才执行，业务日期仍是 24 日。程序里用业务日期定位分区，避免重跑时随机器上的今天变化。DataWorks 的 $bizdate 日常调度默认对应任务预期运行日期的前一天。 调度参...</div></div></div></a><a class="pagination-related" href="/2026/08/df0776fa/" title="MySQL 实战手册（一）：基础命令与日常管理"><img class="cover" src="/config/img/post/database-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-06</div><div class="info-item-2">MySQL 实战手册（一）：基础命令与日常管理</div></div><div class="info-2"><div class="info-item-1">MySQL 实战手册（一）：基础命令与日常管理这是 MySQL 实战手册系列的第一篇，面向日常开发与运维场景。全系列基于 MySQL 8.0，共用同一个演示库 shop，示例均可直接复制执行。  系列目录：一、基础命令与日常管理 ｜ 二、存储过程与自定义函数 ｜ 三、视图与常用函数精讲 ｜ 四、性能分析与 SQL 调优 ｜ 五、事务与锁  〇、准备演示环境123456789101112131415161718192021222324CREATE DATABASE shop DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;USE shop;CREATE TABLE users (  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,  username VARCHAR(64) NOT NULL UNIQUE,  city VARCHAR(32) NOT NULL DEFAULT &#x27;&#x27;,  created_at DATETIME NOT NULL DEFAU...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/config/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lz9527</div><div class="author-info-description">人生如逆旅，我亦是行人</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">39</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">53</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/lz1219" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:814028419@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">啦啦啦啦~~~</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%8E%A5%E5%85%A5%E5%89%8D%E5%85%88%E7%A1%AE%E8%AE%A4%E4%B8%89%E4%B8%AA%E7%BA%A6%E5%AE%9A"><span class="toc-number">1.</span> <span class="toc-text">1. 接入前先确认三个约定</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E8%B7%AF%E7%BA%BF-A-%C2%B7-%E6%AF%8F%E5%A4%A9%E6%94%B6%E5%88%B0-CSV-%E6%96%87%E4%BB%B6"><span class="toc-number">2.</span> <span class="toc-text">2. 路线 A · 每天收到 CSV 文件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%B7%AF%E7%BA%BF-B-%C2%B7-%E6%95%B0%E6%8D%AE%E5%B7%B2%E7%BB%8F%E5%9C%A8%E4%B8%9A%E5%8A%A1-MySQL"><span class="toc-number">3.</span> <span class="toc-text">3. 路线 B · 数据已经在业务 MySQL</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E8%B7%91%E5%AF%B9%E4%BA%86%EF%BC%9F"><span class="toc-number">4.</span> <span class="toc-text">4. 怎么知道跑对了？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"><span class="toc-number">5.</span> <span class="toc-text">系列导航</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/deadfd19/" title="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？"><img src="/config/img/post/database-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？"/></a><div class="content"><a class="title" href="/2026/11/deadfd19/" title="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？">DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？</a><time datetime="2026-11-25T16:06:00.000Z" title="发表于 2026-11-26 00:06:00">2026-11-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/e1ece4a7/" title="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？"><img src="/config/img/post/database-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？"/></a><div class="content"><a class="title" href="/2026/11/e1ece4a7/" title="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？">DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？</a><time datetime="2026-11-25T16:05:00.000Z" title="发表于 2026-11-26 00:05:00">2026-11-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/99d6b6e2/" title="DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？"><img src="/config/img/post/database-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？"/></a><div class="content"><a class="title" href="/2026/11/99d6b6e2/" title="DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？">DataWorks 医保结算图解实战（三）｜怎么把结算明细算成日报？</a><time datetime="2026-11-25T16:04:00.000Z" title="发表于 2026-11-26 00:04:00">2026-11-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/f0080663/" title="DataWorks 医保结算图解实战（四）｜为什么今天凌晨跑的是昨天的数据？"><img src="/config/img/post/database-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（四）｜为什么今天凌晨跑的是昨天的数据？"/></a><div class="content"><a class="title" href="/2026/11/f0080663/" title="DataWorks 医保结算图解实战（四）｜为什么今天凌晨跑的是昨天的数据？">DataWorks 医保结算图解实战（四）｜为什么今天凌晨跑的是昨天的数据？</a><time datetime="2026-11-25T16:03:00.000Z" title="发表于 2026-11-26 00:03:00">2026-11-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/6f94d5b4/" title="DataWorks 医保结算图解实战（五）｜日报少了一笔，怎么查怎么补？"><img src="/config/img/post/database-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（五）｜日报少了一笔，怎么查怎么补？"/></a><div class="content"><a class="title" href="/2026/11/6f94d5b4/" title="DataWorks 医保结算图解实战（五）｜日报少了一笔，怎么查怎么补？">DataWorks 医保结算图解实战（五）｜日报少了一笔，怎么查怎么补？</a><time datetime="2026-11-25T16:02:00.000Z" title="发表于 2026-11-26 00:02:00">2026-11-26</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lz9527</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'lz1219/lz1219.github.io',
+      'data-repo-id': 'R_kgDOLF89GQ',
+      'data-category-id': 'DIC_kwDOLF89Gc4DCxq0',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><canvas class="fireworks" mobile="false"></canvas><script src="/js/custom/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/pluginsSrc/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js?v=1.1.6"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/custom/pagefind-search.js?v=1"></script></div></div></body></html>
