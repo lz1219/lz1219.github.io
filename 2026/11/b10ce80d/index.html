@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板 | lz9527</title><meta name="author" content="lz9527"><meta name="copyright" content="lz9527"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="连接 ADB、建立 Quick BI 数据集、配置日期筛选和图表，用同两天的医保日报核对展示及发布结果。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板">
+<meta property="og:url" content="https://lz1219.github.io/2026/11/b10ce80d/index.html">
+<meta property="og:site_name" content="lz9527">
+<meta property="og:description" content="连接 ADB、建立 Quick BI 数据集、配置日期筛选和图表，用同两天的医保日报核对展示及发布结果。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://lz1219.github.io/config/img/post/quick-bi-thumb.jpg">
+<meta property="article:published_time" content="2026-11-27T01:30:02.000Z">
+<meta property="article:modified_time" content="2026-11-27T08:16:24.966Z">
+<meta property="article:author" content="lz9527">
+<meta property="article:tag" content="Quick BI">
+<meta property="article:tag" content="数据可视化">
+<meta property="article:tag" content="阿里云数据产品">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://lz1219.github.io/config/img/post/quick-bi-thumb.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板",
+  "url": "https://lz1219.github.io/2026/11/b10ce80d/",
+  "image": "https://lz1219.github.io/config/img/post/quick-bi-thumb.jpg",
+  "datePublished": "2026-11-27T01:30:02.000Z",
+  "dateModified": "2026-11-27T08:16:24.966Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lz9527",
+      "url": "https://lz1219.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://lz1219.github.io/2026/11/b10ce80d/index.html"><link rel="preconnect"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.1"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/pagefind/pagefind.js","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.0',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/config/css/mycolor.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lz9527" type="application/atom+xml">
+</head><body><div class="bg-animation" id="web_bg" style="background-color: #efefef;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/config/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">61</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/local-tools/"><i class="fa-fw fas fa-wrench"></i><span> 工具箱</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/jiangshan-xingzhi/"><i class="fa-fw fas fa-scroll"></i><span> 江山行止</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 读书</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/config/img/post/quick-bi-cover.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lz9527</span></a><a class="nav-page-title" href="/"><span class="site-name">阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/local-tools/"><i class="fa-fw fas fa-wrench"></i><span> 工具箱</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/jiangshan-xingzhi/"><i class="fa-fw fas fa-scroll"></i><span> 江山行止</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 读书</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-27T01:30:02.000Z" title="发表于 2026-11-27 09:30:02">2026-11-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-27T08:16:24.966Z" title="更新于 2026-11-27 16:16:24">2026-11-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container" data-pagefind-body><span data-pagefind-meta="title:阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板"></span><blockquote>
+<p>用 Quick BI 把两天医保日报做成一张可按日期筛选的仪表板。按阿里云文档走完<strong>数据源 → 数据集 → 仪表板 → 发布和权限验证</strong>，用两天合计 4 笔、300 元总费用、205 元基金支付检查聚合是否正确。</p>
+</blockquote>
+<span id="more"></span>
+
+<p><img src="/config/img/aliyun-data/quick-bi-operations.png" alt="Quick BI 先连接 ADB，再建日报数据集，在仪表板配置图表和日期控件，最后预览、发布并验证访问"></p>
+<p>本文沿用 <a href="/2026/11/88ce1a99/">ADB 篇</a>的 <code>med_demo.med_settlement_daily</code>，一行已经代表一天。也可以用 DataWorks 在 MaxCompute 算出的同结构日报，届时数据源选 MaxCompute 并按它的连接文档配置。仪表板的字段口径保持一致。示例使用虚构数据，练习在组织已授权的 Quick BI 工作空间完成。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/getting-started/analyze-data-in-a-dashboard">阿里云 · 仪表板入门</a> · <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/maxcompute/connect-quick-bi-to-maxcompute">Quick BI 连接 MaxCompute</a></p>
+<h2 id="步骤-1-·-新建-AnalyticDB-MySQL-3-0-数据源"><a href="#步骤-1-·-新建-AnalyticDB-MySQL-3-0-数据源" class="headerlink" title="步骤 1 · 新建 AnalyticDB MySQL 3.0 数据源"></a>步骤 1 · 新建 AnalyticDB MySQL 3.0 数据源</h2><ol>
+<li>在 ADB 侧打开集群的「连接信息」取得 Endpoint 和端口。按连接方式核对 Quick BI 的地域、网络连通和白名单。</li>
+<li>登录 <a target="_blank" rel="noopener" href="https://bi.aliyun.com/">Quick BI 控制台</a>，在目标工作空间的「数据源」进入「新建数据源」。在「阿里云数据库」中选 <strong>AnalyticDB MySQL 版</strong>，数据库版本选 <strong>Alibaba AnalyticDB for MySQL 3.0</strong>。本练习用 XIHE（MPP）连接。</li>
+<li>数据库填 <code>med_demo</code>，Endpoint 和端口用 ADB 控制台给出的值，数据库账号和密码填获准用于该工作空间的身份。权限要求以当前连接方式的文档为准。采用 VPC 方式时按页面要求填写内网连接和相应参数。</li>
+<li>点「连接测试」，通过后保存。返回数据源列表，确认出现刚创建的连接。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/add-an-analyticdb-for-mysql-v3-0-data-source">阿里云 · 添加 AnalyticDB MySQL 3.0 数据源</a></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>本例填法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显示名称</td>
+<td><code>med_adb_demo</code></td>
+</tr>
+<tr>
+<td>数据库</td>
+<td><code>med_demo</code></td>
+</tr>
+<tr>
+<td>连接目标</td>
+<td>ADB 的 Endpoint、端口、当前引擎</td>
+</tr>
+<tr>
+<td>测试通过的表现</td>
+<td>能保存数据源，并在建数据集时选到目标表</td>
+</tr>
+</tbody></table>
+<p>如果连接测试失败，先核对数据库版本、地址、端口和白名单。测试通过却没有目标表时，核对填入的库名、数据库账号对演示表的权限，以及当前所选工作空间。先确认能在 ADB 的 DMS 查询到该表，再回 Quick BI 看数据源。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/overview-of-data-sources-supported-by-quick-bi/">阿里云 · 数据源连接和权限</a></p>
+<h2 id="步骤-2-·-建数据集，先预览两行"><a href="#步骤-2-·-建数据集，先预览两行" class="headerlink" title="步骤 2 · 建数据集，先预览两行"></a>步骤 2 · 建数据集，先预览两行</h2><p>到「工作台 → 目标工作空间 → 数据集」，新建一个数据集，选择 <code>med_adb_demo</code>。在可视化建模页面选择或拖入 <code>med_settlement_daily</code>。本例只用一张表，直接设置下列字段，保存数据集为「医保结算日报」。在数据集预览页核对数据。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/create-a-dataset">阿里云 · 创建数据集</a> · <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/dataset-preview-page">预览数据集</a></p>
+<table>
+<thead>
+<tr>
+<th>数据集字段</th>
+<th>角色</th>
+<th>图表如何用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>report_date</code></td>
+<td>日期维度</td>
+<td>按日展示、用日期筛选</td>
+</tr>
+<tr>
+<td><code>settlement_count</code></td>
+<td>度量</td>
+<td>以求和汇总区间结算笔数</td>
+</tr>
+<tr>
+<td><code>total_fee</code></td>
+<td>度量，元</td>
+<td>求和，保留两位小数</td>
+</tr>
+<tr>
+<td><code>fund_paid</code></td>
+<td>度量，元</td>
+<td>求和，保留两位小数</td>
+</tr>
+</tbody></table>
+<p>维度回答「按什么分组」，度量回答「要算哪个数字」。避开一个常见错法是直接看数据集的两行结果。24 日结算笔数是 3，25 日结算笔数是 1。两行是两天，真正的笔数是 <code>3+1=4</code>。图表里把结算字段拖进去后，检查聚合显示为「求和」。</p>
+<h2 id="步骤-3-·-做一张有卡片、趋势和明细的仪表板"><a href="#步骤-3-·-做一张有卡片、趋势和明细的仪表板" class="headerlink" title="步骤 3 · 做一张有卡片、趋势和明细的仪表板"></a>步骤 3 · 做一张有卡片、趋势和明细的仪表板</h2><ol>
+<li>在数据集编辑页选「创建仪表板」，或从「开始分析」创建。打开编辑器后，确认正在使用的是「医保结算日报」数据集。</li>
+<li>加一个指标看板或指标卡，添加 <code>settlement_count</code>、<code>total_fee</code>、<code>fund_paid</code> 三项度量。按空间可用图表选择，也可放成三张卡。统一设为求和，标明金额单位。</li>
+<li>加一个折线图。类别轴放 <code>report_date</code> 的日粒度，数值轴放 <code>fund_paid</code>，按日期升序排列。两点的预期值是 165.00、40.00。</li>
+<li>加一个明细表或交叉表，按 <code>report_date</code> 展示三个度量。这样预览时既能看趋势，也能直接逐日对数。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/create-a-dashboard-2">阿里云 · 新建仪表板</a> · <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/configure-chart-data">编辑图表数据区</a></li>
+</ol>
+<p>为了方便核对，先把表格放在趋势图下方。判断指标有问题时，先对比明细表每一天的数，再看上方指标卡是否沿用了正确的聚合。这样能很快区分是某一天的数据错了，还是汇总口径错了。</p>
+<h2 id="步骤-4-·-让日期查询控件作用到三类图表"><a href="#步骤-4-·-让日期查询控件作用到三类图表" class="headerlink" title="步骤 4 · 让日期查询控件作用到三类图表"></a>步骤 4 · 让日期查询控件作用到三类图表</h2><p>在仪表板编辑器添加「查询控件」，为控件设置基于 <code>report_date</code> 的日期条件，并把指标、折线图和表格设为作用对象。保存后切到预览，用同一个筛选分别测一天和两天。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/getting-started/analyze-data-in-a-dashboard">阿里云 · 仪表板创建、查询与发布</a> · <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/user-guide/query-data-based-on-a-date-field">查询控件配置</a></p>
+<table>
+<thead>
+<tr>
+<th>日期筛选</th>
+<th align="right">笔数</th>
+<th align="right">总费用（元）</th>
+<th align="right">基金支付（元）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-11-24</td>
+<td align="right">3</td>
+<td align="right">240.00</td>
+<td align="right">165.00</td>
+</tr>
+<tr>
+<td>2026-11-25</td>
+<td align="right">1</td>
+<td align="right">60.00</td>
+<td align="right">40.00</td>
+</tr>
+<tr>
+<td>两天都选</td>
+<td align="right">4</td>
+<td align="right">300.00</td>
+<td align="right">205.00</td>
+</tr>
+</tbody></table>
+<p>只切换了一张卡时，检查查询控件绑定的图表范围。日期筛选为 24 日但折线图仍有两个点时，还要核对图表的日期字段是否与控件关联到同一字段。总金额正确但笔数显示 2 时，回到数据区把行计数改成 <code>settlement_count</code> 的求和。</p>
+<h2 id="步骤-5-·-发布并确认谁能看到"><a href="#步骤-5-·-发布并确认谁能看到" class="headerlink" title="步骤 5 · 发布并确认谁能看到"></a>步骤 5 · 发布并确认谁能看到</h2><p>先保存，在预览中按上表完整检查两遍，再发布。完成后按照 Quick BI 工作空间的授权规则，把仪表板分享给获准使用的成员。请用有查看权限的身份打开，核对默认筛选与 24 日结果。若只有作者能打开，先检查发布状态和作品权限，再检查数据相关权限。 <a target="_blank" rel="noopener" href="https://help.aliyun.com/zh/quick-bi/getting-started/analyze-data-in-a-dashboard">阿里云 · 仪表板入门中的发布共享</a></p>
+<p>补数后，按「ADB 查表 → 数据集预览 → 仪表板查询」依次对照。ADB 是新值，页面仍是旧值时，再看仪表板所在环境、筛选范围和缓存设置。数据源决定去哪里取，数据集决定怎么算，仪表板决定怎么展示。所有数值都是预期值，可以自己用 SQL 和界面各核对一次。</p>
+<h2 id="系列导航"><a href="#系列导航" class="headerlink" title="系列导航"></a>系列导航</h2><p><a href="/2026/11/88ce1a99/">ADB</a> · <strong>Quick BI</strong> · <a href="/2026/11/6106644b/">DataQ</a> · <a href="/2026/11/deadfd19/">DataWorks 医保结算系列</a></p>
+<div style="display:none" aria-hidden="true"><span data-pagefind-weight="5">标签：阿里云数据产品 Quick BI 数据可视化</span></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://lz1219.github.io">lz9527</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://lz1219.github.io/2026/11/b10ce80d/">https://lz1219.github.io/2026/11/b10ce80d/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://lz1219.github.io" target="_blank">lz9527</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E9%98%BF%E9%87%8C%E4%BA%91%E6%95%B0%E6%8D%AE%E4%BA%A7%E5%93%81/">阿里云数据产品</a><a class="post-meta__tags" href="/tags/Quick-BI/">Quick BI</a><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/">数据可视化</a></div><div class="post-share"><div class="social-share" data-image="/config/img/post/quick-bi-thumb.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/11/88ce1a99/" title="阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报"><img class="cover" src="/config/img/post/analyticdb-thumb.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报</div></div><div class="info-2"><div class="info-item-1"> 这篇选用 AnalyticDB MySQL 3.0，在阿里云控制台连接集群，把两天医保日报写进一张表，分别按日期查和按区间汇总。已有 DataWorks 日报的读者可以继续配置定时同步，供 Quick BI 直接读这张表。     ADB 是承担分析查询的数据库。以本例为例，DataWorks 安排每天怎么算、何时搬数据，ADB 保存可查询的日报，Quick BI 用结果做图。如果已经按 DataWorks 第六篇回写院内 MySQL，那是一条交付路线。需要独立的分析库时，可以加一条到 ADB 的同步链路。本文以 MySQL 3.0 版为例。AnalyticDB PostgreSQL 版有独立的连接和 SQL 文档。 阿里云 · AnalyticDB MySQL 版快速入门 步骤 1 · 确认集群和数据库账号 登录 AnalyticDB MySQL 版控制台，先切到集群所在地域。在「集群列表」选择一套已有且获准用于练习的 MySQL 3.0 集群。需要新建时，根据所选集群系列参照官方快速入门，检查地域、VPC 和计费配置。已有集群可以跳过购买。 打开集群详情。若没有演示数据库账...</div></div></div></a><a class="pagination-related" href="/2026/11/6106644b/" title="阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查"><img class="cover" src="/config/img/post/dataq-thumb.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查</div></div><div class="info-2"><div class="info-item-1"> 按阿里云 数据资源平台 DataQ 的文档，从 MaxCompute 计算资源和逻辑表开始，配两条规则，启用并试跑质量检查计划。最后用一条重复单号、一条缺失金额的记录验收，知道异常是哪条规则发现的。     这里的 DataQ 指阿里云数据资源平台。它覆盖数据建模、资产和质量管理。本篇只做一条质量评估路径，适用于能够进入阿里云帮助中心所示「协同」界面的环境。已部署版本的菜单以对应版本文档为准。此前 DataWorks 第三篇是在调度节点上做质量测试，这里是在 DataQ 逻辑模型上配置质量规则，再用检查计划执行。 阿里云 · 数据资源平台 · 质量评估全流程 步骤 1 · 选工作组并确认 MaxCompute 资源 打开 数据资源平台控制台，用有该工作组权限的身份登录。从左上角菜单选择「协同」，在顶部切到演示工作组。 打开「资产加工」。按官方入门文档，在计算资源管理中选择 MaxCompute，关联一个允许测试的项目，并测试连接。已有计算资源时，先确认项目名、授权与连接结果，可直接复用。 记录工作组和项目名。建模、规则、计划三处都选同一个工作组，物理化后也从同一 MaxComp...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/11/6106644b/" title="阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查"><img class="cover" src="/config/img/post/dataq-thumb.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查</div></div><div class="info-2"><div class="info-item-1"> 按阿里云 数据资源平台 DataQ 的文档，从 MaxCompute 计算资源和逻辑表开始，配两条规则，启用并试跑质量检查计划。最后用一条重复单号、一条缺失金额的记录验收，知道异常是哪条规则发现的。     这里的 DataQ 指阿里云数据资源平台。它覆盖数据建模、资产和质量管理。本篇只做一条质量评估路径，适用于能够进入阿里云帮助中心所示「协同」界面的环境。已部署版本的菜单以对应版本文档为准。此前 DataWorks 第三篇是在调度节点上做质量测试，这里是在 DataQ 逻辑模型上配置质量规则，再用检查计划执行。 阿里云 · 数据资源平台 · 质量评估全流程 步骤 1 · 选工作组并确认 MaxCompute 资源 打开 数据资源平台控制台，用有该工作组权限的身份登录。从左上角菜单选择「协同」，在顶部切到演示工作组。 打开「资产加工」。按官方入门文档，在计算资源管理中选择 MaxCompute，关联一个允许测试的项目，并测试连接。已有计算资源时，先确认项目名、授权与连接结果，可直接复用。 记录工作组和项目名。建模、规则、计划三处都选同一个工作组，物理化后也从同一 MaxComp...</div></div></div></a><a class="pagination-related" href="/2026/11/88ce1a99/" title="阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报"><img class="cover" src="/config/img/post/analyticdb-thumb.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-27</div><div class="info-item-2">阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报</div></div><div class="info-2"><div class="info-item-1"> 这篇选用 AnalyticDB MySQL 3.0，在阿里云控制台连接集群，把两天医保日报写进一张表，分别按日期查和按区间汇总。已有 DataWorks 日报的读者可以继续配置定时同步，供 Quick BI 直接读这张表。     ADB 是承担分析查询的数据库。以本例为例，DataWorks 安排每天怎么算、何时搬数据，ADB 保存可查询的日报，Quick BI 用结果做图。如果已经按 DataWorks 第六篇回写院内 MySQL，那是一条交付路线。需要独立的分析库时，可以加一条到 ADB 的同步链路。本文以 MySQL 3.0 版为例。AnalyticDB PostgreSQL 版有独立的连接和 SQL 文档。 阿里云 · AnalyticDB MySQL 版快速入门 步骤 1 · 确认集群和数据库账号 登录 AnalyticDB MySQL 版控制台，先切到集群所在地域。在「集群列表」选择一套已有且获准用于练习的 MySQL 3.0 集群。需要新建时，根据所选集群系列参照官方快速入门，检查地域、VPC 和计费配置。已有集群可以跳过购买。 打开集群详情。若没有演示数据库账...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/config/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lz9527</div><div class="author-info-description">人生如逆旅，我亦是行人</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">42</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">61</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/lz1219" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:814028419@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">啦啦啦啦~~~</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-1-%C2%B7-%E6%96%B0%E5%BB%BA-AnalyticDB-MySQL-3-0-%E6%95%B0%E6%8D%AE%E6%BA%90"><span class="toc-number">1.</span> <span class="toc-text">步骤 1 · 新建 AnalyticDB MySQL 3.0 数据源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-2-%C2%B7-%E5%BB%BA%E6%95%B0%E6%8D%AE%E9%9B%86%EF%BC%8C%E5%85%88%E9%A2%84%E8%A7%88%E4%B8%A4%E8%A1%8C"><span class="toc-number">2.</span> <span class="toc-text">步骤 2 · 建数据集，先预览两行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-3-%C2%B7-%E5%81%9A%E4%B8%80%E5%BC%A0%E6%9C%89%E5%8D%A1%E7%89%87%E3%80%81%E8%B6%8B%E5%8A%BF%E5%92%8C%E6%98%8E%E7%BB%86%E7%9A%84%E4%BB%AA%E8%A1%A8%E6%9D%BF"><span class="toc-number">3.</span> <span class="toc-text">步骤 3 · 做一张有卡片、趋势和明细的仪表板</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-4-%C2%B7-%E8%AE%A9%E6%97%A5%E6%9C%9F%E6%9F%A5%E8%AF%A2%E6%8E%A7%E4%BB%B6%E4%BD%9C%E7%94%A8%E5%88%B0%E4%B8%89%E7%B1%BB%E5%9B%BE%E8%A1%A8"><span class="toc-number">4.</span> <span class="toc-text">步骤 4 · 让日期查询控件作用到三类图表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AD%A5%E9%AA%A4-5-%C2%B7-%E5%8F%91%E5%B8%83%E5%B9%B6%E7%A1%AE%E8%AE%A4%E8%B0%81%E8%83%BD%E7%9C%8B%E5%88%B0"><span class="toc-number">5.</span> <span class="toc-text">步骤 5 · 发布并确认谁能看到</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"><span class="toc-number">6.</span> <span class="toc-text">系列导航</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/88ce1a99/" title="阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报"><img src="/config/img/post/analyticdb-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报"/></a><div class="content"><a class="title" href="/2026/11/88ce1a99/" title="阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报">阿里云数据产品实操（一）｜ADB MySQL 3.0：从建表到查询医保日报</a><time datetime="2026-11-27T01:30:03.000Z" title="发表于 2026-11-27 09:30:03">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/b10ce80d/" title="阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板"><img src="/config/img/post/quick-bi-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板"/></a><div class="content"><a class="title" href="/2026/11/b10ce80d/" title="阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板">阿里云数据产品实操（二）｜Quick BI：把医保日报做成仪表板</a><time datetime="2026-11-27T01:30:02.000Z" title="发表于 2026-11-27 09:30:02">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/6106644b/" title="阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查"><img src="/config/img/post/dataq-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查"/></a><div class="content"><a class="title" href="/2026/11/6106644b/" title="阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查">阿里云数据产品实操（三）｜DataQ：为医保结算配置质量检查</a><time datetime="2026-11-27T01:30:01.000Z" title="发表于 2026-11-27 09:30:01">2026-11-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/deadfd19/" title="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？"><img src="/config/img/post/dataworks-settlement-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？"/></a><div class="content"><a class="title" href="/2026/11/deadfd19/" title="DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？">DataWorks 医保结算图解实战（一）｜医保数据怎么给 DataWorks？</a><time datetime="2026-11-25T16:06:00.000Z" title="发表于 2026-11-26 00:06:00">2026-11-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/e1ece4a7/" title="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？"><img src="/config/img/post/dataworks-settlement-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？"/></a><div class="content"><a class="title" href="/2026/11/e1ece4a7/" title="DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？">DataWorks 医保结算图解实战（二）｜每天的结算数据怎么自动接进来？</a><time datetime="2026-11-25T16:05:00.000Z" title="发表于 2026-11-26 00:05:00">2026-11-26</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lz9527</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'lz1219/lz1219.github.io',
+      'data-repo-id': 'R_kgDOLF89GQ',
+      'data-category-id': 'DIC_kwDOLF89Gc4DCxq0',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><canvas class="fireworks" mobile="false"></canvas><script src="/js/custom/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/pluginsSrc/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js?v=1.1.6"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/custom/pagefind-search.js?v=1"></script></div></div></body></html>
