@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass | lz9527</title><meta name="author" content="lz9527"><meta name="copyright" content="lz9527"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="以可查证的历史节点解释 UI 为什么反复使用材质，并用一个播放器示范怎么选风格、混搭和向 AI 下达视觉要求。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass">
+<meta property="og:url" content="https://lz1219.github.io/2026/12/9d21e43e/index.html">
+<meta property="og:site_name" content="lz9527">
+<meta property="og:description" content="以可查证的历史节点解释 UI 为什么反复使用材质，并用一个播放器示范怎么选风格、混搭和向 AI 下达视觉要求。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://lz1219.github.io/config/img/post/tech-cover.jpg">
+<meta property="article:published_time" content="2026-12-10T10:31:08.000Z">
+<meta property="article:modified_time" content="2026-12-10T10:31:08.283Z">
+<meta property="article:author" content="lz9527">
+<meta property="article:tag" content="UI设计">
+<meta property="article:tag" content="设计风格">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://lz1219.github.io/config/img/post/tech-cover.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass",
+  "url": "https://lz1219.github.io/2026/12/9d21e43e/",
+  "image": "https://lz1219.github.io/config/img/post/tech-cover.jpg",
+  "datePublished": "2026-12-10T10:31:08.000Z",
+  "dateModified": "2026-12-10T10:31:08.283Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lz9527",
+      "url": "https://lz1219.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://lz1219.github.io/2026/12/9d21e43e/index.html"><link rel="preconnect"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="/pluginsSrc/@fortawesome/fontawesome-free/css/all.min.css?v=7.3.1"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/pagefind/pagefind.js","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: '/pluginsSrc/@egjs/infinitegrid/dist/infinitegrid.min.js?v=4.13.0',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/config/css/mycolor.css"><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="lz9527" type="application/atom+xml">
+</head><body><div class="bg-animation" id="web_bg" style="background-color: #efefef;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/config/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">63</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/local-tools/"><i class="fa-fw fas fa-wrench"></i><span> 工具箱</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/jiangshan-xingzhi/"><i class="fa-fw fas fa-scroll"></i><span> 江山行止</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 读书</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/config/img/post/tech-cover.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lz9527</span></a><a class="nav-page-title" href="/"><span class="site-name">UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/local-tools/"><i class="fa-fw fas fa-wrench"></i><span> 工具箱</span></a></div><div class="menus_item"><a class="site-page" href="https://lz1219.github.io/jiangshan-xingzhi/"><i class="fa-fw fas fa-scroll"></i><span> 江山行止</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fa fa-heartbeat"></i><span> 清单</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book"></i><span> 读书</span></a></li><li><a class="site-page child" href="/songs/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></li><li><a class="site-page child" href="/movies/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-10T10:31:08.000Z" title="发表于 2026-12-10 18:31:08">2026-12-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-10T10:31:08.283Z" title="更新于 2026-12-10 18:31:08">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF/">技术</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container" data-pagefind-body><span data-pagefind-meta="title:UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass"></span><p>把同一张音乐界面做四遍，可能得到四种截然不同的观感。拟物版本像一台设备；扁平版本像组织好的图文和按钮；新拟态版本像从一整块表面压出来；玻璃版本则让人感觉照片还在控制条底下延伸。它们都要回答同一个问题：怎样让人知道哪里是内容、哪里能操作、刚才发生了什么。</p>
+<p>这个问题比「今年流行什么」更能解释风格演变。UI 反复使用实物、纸张、玻璃这些意象，因为它们天然带着可见的关系。物体可以被按下，纸张可以重叠，玻璃可以透出后方。视觉语言的变化，在于这一代产品选择保留哪些关系，又把哪些细节压低。</p>
+<span id="more"></span>
+
+<h2 id="从拟物到扁平，界面把重量搬到了哪里"><a href="#从拟物到扁平，界面把重量搬到了哪里" class="headerlink" title="从拟物到扁平，界面把重量搬到了哪里"></a>从拟物到扁平，界面把重量搬到了哪里</h2><p>拟物设计借用人已经认识的对象。画一个带刻度和旋转反馈的音量旋钮，用户可以预期转动会改变大小。它也会把界面带入特定世界：金属和橡胶让播放器像录音设备，纸张纹理让便笺像办公桌上的东西。当这种对现实物件的引用服务于动作和身份时，细节有用。大批装饰纹理反复出现在工具页面时，用户还得越过这层装饰找信息。</p>
+<p>扁平化把更多表达交给对齐、字号、色块和留白。2013 年的 iOS 7 可以作为一个反例来纠正记忆：它简化了字体与外观，同时保留了透明、动效与功能层。可见，当时改变的是深度如何表达、细节用在哪里。转成更简洁的外观以后，开发者仍要用层次和状态说明什么可点。 <a target="_blank" rel="noopener" href="https://www.apple.com/newsroom/2013/06/10Apple-Unveils-iOS-7/">Apple iOS 7 发布说明</a></p>
+<p>2014 年推出的 Material Design 又把纸张当作一种有规则的隐喻。Google 团队曾用真实纸张观察阴影和运动，借此建立数字组件的行为。画面仍可以是干净的色块加文字，表面能靠相对高度和运动表达顺序。这解释了为什么 Material 可以看起来简洁，同时让弹窗、卡片和按钮在空间上有区别。 <a target="_blank" rel="noopener" href="https://design.google/library/material-design-launch-2014">Google 团队回顾 2014 年的 Material Design</a></p>
+<h2 id="新拟态与玻璃拟态为什么看着都「软」"><a href="#新拟态与玻璃拟态为什么看着都「软」" class="headerlink" title="新拟态与玻璃拟态为什么看着都「软」"></a>新拟态与玻璃拟态为什么看着都「软」</h2><p>2019 至 2020 年前后，Plyuto 的银行概念和 Malewicz 的文章、演示为理解两种风格提供了留存的原始样本。作者作品和公开演示可以证明当时有人这样表达与命名，不能反推出所有产品都走过同一条路线。 <a target="_blank" rel="noopener" href="https://dribbble.com/shots/7994421-Skeuomorph-Mobile-Banking">Plyuto 原作</a> · <a target="_blank" rel="noopener" href="https://www.breakfreegraphics.com/design-blog/neumorphism-in-user-interfaces/">Malewicz 的新拟态文章</a> · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=GLHut0BM9nc">玻璃拟态演示</a></p>
+<p>它们都能减少生硬的分割，但把边界交给了不同线索。<strong>新拟态通过光线塑造不透明表面的凹凸。</strong> 按钮的明面、暗面都和底板相近，整体有一致、含蓄的气质。<strong>玻璃拟态通过透叠呈现两个表面的关系。</strong> 玻璃边下有另一个世界，边界变柔和，画面有连续感和悬浮感。极简页面里，这两个方向容易同框出现；一张卡若又要明显透见背景，又要像从不透明底板压出来，就要先解决它究竟属于哪一种空间。</p>
+<p>到 2025 年，Apple 把 Liquid Glass 用在系统的导航和控件等功能层，增加动态光学表现，并在 WWDC26 继续讲可读性、无障碍和跨尺寸适配。Google 的 Material 3 Expressive 同期则把表达放在形状、颜色、字形和运动的组合上。两个方向值得对照：同样是「让一个动作或状态更容易被察觉」，可以靠玻璃控件与内容的前后关系，也可以靠夸张但有序的形态变化。 <a target="_blank" rel="noopener" href="https://developer.apple.com/videos/play/wwdc2025/219/">Apple Liquid Glass 原理</a> · <a target="_blank" rel="noopener" href="https://developer.apple.com/wwdc26/guides/design/">WWDC26 设计指南</a> · <a target="_blank" rel="noopener" href="https://m3.material.io/">Google Material 3</a> · <a target="_blank" rel="noopener" href="https://design.google/library/expressive-material-design-google-research">Google Design 研究</a></p>
+<h2 id="混搭时，让不同层各做一件事"><a href="#混搭时，让不同层各做一件事" class="headerlink" title="混搭时，让不同层各做一件事"></a>混搭时，让不同层各做一件事</h2><p>假设要做一个有专辑封面、正在播放控制条、曲目列表和音量区的播放器。目标是让封面有沉浸感，同时支持快速换歌。可以先给四块定好职责：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>视觉决定</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>封面</td>
+<td>放到顶部主区域，保留真实纹理和颜色</td>
+<td>它承担内容和氛围</td>
+</tr>
+<tr>
+<td>播放控制条</td>
+<td>在封面下沿设一片磨砂玻璃，颜色与内容有轻微联系</td>
+<td>它需要明显位于内容前方，操作仍与当前专辑有关</td>
+</tr>
+<tr>
+<td>曲目列表</td>
+<td>稳定实底、连续的阅读顺序，选中用图标和文字提示</td>
+<td>阅读和切换频繁，行与行需要可比较</td>
+</tr>
+<tr>
+<td>音量区域</td>
+<td>在实底面板上做一个有细微凸凹的控件</td>
+<td>可以借一点实体触感，又不用把整页变成同一块浮雕</td>
+</tr>
+</tbody></table>
+<p>这里允许 Bento 式网格参与组织宽屏，也允许窄屏把内容改回纵向阅读。Bento 回答内容如何分块，玻璃或新拟态回答某块面上发生什么。新粗野主义的粗边和偏移硬影也可以作为单处强调，但需要重新检查它是不是压过了封面和播放器主控。</p>
+<p>做判断时我会先画一遍纯实底版，观察内容与主操作能否自行站住，再只给想强调的那层换材质。然后做一次交换：把整个列表变成玻璃，把控制条变成实底，看视线和阅读如何变化。若只是单张图显得丰富，却让用户一直分不清当前曲目，说明风格用到了成本较高的位置。</p>
+<h2 id="怎么把这种审美判断说给-AI"><a href="#怎么把这种审美判断说给-AI" class="headerlink" title="怎么把这种审美判断说给 AI"></a>怎么把这种审美判断说给 AI</h2><h3 id="哪些风格值得从原型里淘汰"><a href="#哪些风格值得从原型里淘汰" class="headerlink" title="哪些风格值得从原型里淘汰"></a>哪些风格值得从原型里淘汰</h3><p>当这几个方向都好看时，可以用内容和操作压力来挑。库里只有一首歌，封面可以撑起界面。库里有几十首时，反复出现的卡片高度和阴影面积会影响一屏能读到多少内容。先把测试数据加到足够长，再让用户找某首歌、记住当前播放状态，并快速切回队列。选中的方案应该能说明它怎样处理这个压力。</p>
+<p>还可以观察不同气质从哪里来。一个想像老式扩音器的工具，可以在拾音、音量和仪表读数上保留有用的拟物线索。一个强调阅读和快速整理的媒体库，可以用规则的分隔和简洁字体传达秩序。一个以封面和氛围为主的音乐页，可以把部分颜色交给实际内容，通过同一个控制表面维持产品的统一。材质跟内容一起工作，风格才会延续到第二屏和第三屏。</p>
+<p>稳定性可以通过两张同版式的极端截图对照。第一张是清爽的浅色封面和短曲名；第二张是深色而杂的封面、换行曲名和正在加载的列表。只要第二张显得比第一张乱，就回看哪些设计规则依赖了前者碰巧合适的颜色、文字长度或留白。可能要改变的只是玻璃反映背景的强度，也可能要换掉整个布局。材料与结构各调一次，通常比一起换掉更容易判断。</p>
+<h3 id="风格会回潮，产品还得有自己的理由"><a href="#风格会回潮，产品还得有自己的理由" class="headerlink" title="风格会回潮，产品还得有自己的理由"></a>风格会回潮，产品还得有自己的理由</h3><p>从实物纹理到纸张，再到动态玻璃，平台提供了更复杂的表面和更细的行为。它们仍在解决同一组问题：控件要像在内容上方，动作反馈要给人信心，用户需要感知导航和内容的关系。趋势变化解决了一些感受，也提出了新的可读性和成本问题。一个经常打印、导出和查数据的产品，和一个让人观看照片的产品，采用同一技术效果时要回答的设计问题也会不同。</p>
+<p>因此向 AI 交接一个值得做的风格时，可以先交代你愿意为这种表达牺牲什么。例如，接受封面在窄屏裁掉一点来保留连续感，同时保证列表密度和主操作不受影响。也可以给 AI 两条优先级：看起来轻盈排在识别清楚之后，局部拟物可以探索到多强。遇到冲突时有顺序可依，比让 AI 同时满足一组风格标签要可靠。</p>
+<p>与其报一串标签，可以给一段有优先级的判断。下面是一份更贴近交接的短简报，读者可以另外附上有权使用的参考图、现有组件和设备尺寸。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">做一个安静、有一点实体音响触感的音乐播放器。</span><br><span class="line">封面负责氛围，播放控件永远清楚，曲目列表适合快速扫读。</span><br><span class="line"></span><br><span class="line">只在封面下沿使用一层磨砂玻璃，允许封面色微微透过来。</span><br><span class="line">参考 Windows Acrylic 菜单的前后层关系，界面结构按本产品设计。</span><br><span class="line">列表用实底，去掉重叠卡片。当前曲目显示独立图标和文字。</span><br><span class="line">音量控件在实底面板上呈浅浮雕。固定光源在左上，</span><br><span class="line">按下可凹入，持续状态另用图标或清晰的数值表达。</span><br><span class="line"></span><br><span class="line">先给两版对照。保持布局、曲目、图标、字重和操作一致，</span><br><span class="line">只改播放控制层的材质：一版为实底，一版为磨砂玻璃。</span><br><span class="line">用纯黑、亮色、高纹理三张底图对照，并展示键盘焦点、</span><br><span class="line">播放、暂停、长曲名和窄屏。说明每版牺牲了什么。</span><br></pre></td></tr></table></figure>
+
+<p>这样做能把「长得像」变成有证据的取舍。第一轮先看结构和空间，第二轮检查材质和真实状态，第三轮才调几像素的阴影和圆角。反馈也可以更直接：「现在封面与控制条像两个独立模块，我希望封面色只透到控制条；保持列表原样，给我看切换底图后的时间标签。」模型有足够信息改对位置，人也有办法确认画面是否接近想要的气质。 <a target="_blank" rel="noopener" href="https://developer.apple.com/videos/play/wwdc2026/227/">Apple WWDC26：用代理探索和迭代原型</a></p>
+<p>想先看真实界面，可以回到 <a href="/2026/12/2412ad07/">玻璃拟态与新拟态的案例拆解</a>。</p>
+<div style="display:none" aria-hidden="true"><span data-pagefind-weight="5">标签：UI设计 设计风格</span></div></article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://lz1219.github.io">lz9527</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://lz1219.github.io/2026/12/9d21e43e/">https://lz1219.github.io/2026/12/9d21e43e/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://lz1219.github.io" target="_blank">lz9527</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/UI%E8%AE%BE%E8%AE%A1/">UI设计</a><a class="post-meta__tags" href="/tags/%E8%AE%BE%E8%AE%A1%E9%A3%8E%E6%A0%BC/">设计风格</a></div><div class="post-share"><div class="social-share" data-image="/config/img/post/tech-cover.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="/pluginsSrc/butterfly-extsrc/sharejs/dist/css/share.min.css?v=1.1.6" media="print" onload="this.media='all'"><script src="/pluginsSrc/butterfly-extsrc/sharejs/dist/js/social-share.min.js?v=1.1.6" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/2412ad07/" title="真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去"><img class="cover" src="/config/img/post/tech-cover.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去</div></div><div class="info-2"><div class="info-item-1">Windows 文件资源管理器有一张官方演示图。右键菜单跨出白色窗口，伸到红色桌面壁纸上。菜单左边近白，右边泛粉。视线仍然能顺着文字往下读，同时能感觉到菜单底下还有另一个空间。 再看 Oleksandr Plyuto 的银行概念稿。整个页面像浅蓝色模压面板。右上统计图的分区有成型的边角，亮橙色扇区像被嵌进同一件物体里。你想伸手去按的感觉来自凸凹、比例和局部材质，而不是因为背后露出了一张照片。 这两张界面的关键区别是空间。 Windows 菜单用一个临时浮层面对底下的内容；银行稿让多个部件像共用一块底板。先看空间关系，再看阴影、模糊和圆角，才比较容易说清它们为什么有各自的气质。   Windows Acrylic｜右键菜单为什么还像属于刚才的地方 微软官方 Acrylic 示例。 查看原图与材质说明 先看菜单横跨窗口边缘的那条线。白窗到红壁纸的色彩变化在菜单里变得缓慢，但还看得出来自底下两个区域。接着看菜单里的黑字、图标和分组线，它们保持清晰。最后看菜单外缘，圆角与投影帮助你把整块识别为一个可关闭的临时面板。 这里的透明感有一个具体作用：菜单出现后，刚才所在的地方仍有迹可循。 想象...</div></div></div></a><a class="pagination-related" href="/2026/11/899012c3/" title="EDAS 入门（一）｜认识应用托管，选好 ECS 或 ACK"><img class="cover" src="/config/img/post/edas-thumb.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">EDAS 入门（一）｜认识应用托管，选好 ECS 或 ACK</div></div><div class="info-2"><div class="info-item-1">你手里有一个已经能在本地跑的 Java 应用。把它放到云上，需要选运行环境、部署新版本、看实例日志，出了问题时退回旧版本。EDAS 是负责这些应用管理操作的平台。 应用落在 ECS 云服务器或 ACK 容器集群上，部署包、运行实例和变更记录可以在 EDAS 里管理。 什么是 EDAS    EDAS 能做什么   你要做的事 从哪个功能开始 操作后看什么    把一个 JAR 或镜像跑起来 应用管理 → 创建应用 应用总览里的运行状态和实例   手动增加实例数量 应用总览 → 扩缩 运行中的 Pod 数及变更记录   看启动输出或运行指标 应用详情里的日志或监控 指定实例的日志、响应时间等指标   分批更新或回到旧版本 应用总览 → 部署，及变更记录 当前批次、目标版本和实际实例   管理多个微服务间的调用 服务治理 支持的框架、服务与流量策略   应用是在 EDAS 中被管理的对象。部署包是这次要运行的版本。集群是运行位置。举个例子，在 ACK 中部署名为 edas-status-demo 的应用，上传 status-v1.jar，选择测试集群。实例数填 2，就会看到同一个应用...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/2412ad07/" title="真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去"><img class="cover" src="/config/img/post/tech-cover.jpg" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-10</div><div class="info-item-2">真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去</div></div><div class="info-2"><div class="info-item-1">Windows 文件资源管理器有一张官方演示图。右键菜单跨出白色窗口，伸到红色桌面壁纸上。菜单左边近白，右边泛粉。视线仍然能顺着文字往下读，同时能感觉到菜单底下还有另一个空间。 再看 Oleksandr Plyuto 的银行概念稿。整个页面像浅蓝色模压面板。右上统计图的分区有成型的边角，亮橙色扇区像被嵌进同一件物体里。你想伸手去按的感觉来自凸凹、比例和局部材质，而不是因为背后露出了一张照片。 这两张界面的关键区别是空间。 Windows 菜单用一个临时浮层面对底下的内容；银行稿让多个部件像共用一块底板。先看空间关系，再看阴影、模糊和圆角，才比较容易说清它们为什么有各自的气质。   Windows Acrylic｜右键菜单为什么还像属于刚才的地方 微软官方 Acrylic 示例。 查看原图与材质说明 先看菜单横跨窗口边缘的那条线。白窗到红壁纸的色彩变化在菜单里变得缓慢，但还看得出来自底下两个区域。接着看菜单里的黑字、图标和分组线，它们保持清晰。最后看菜单外缘，圆角与投影帮助你把整块识别为一个可关闭的临时面板。 这里的透明感有一个具体作用：菜单出现后，刚才所在的地方仍有迹可循。 想象...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/config/img/touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lz9527</div><div class="author-info-description">人生如逆旅，我亦是行人</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">46</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">63</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/lz1219" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:814028419@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">啦啦啦啦~~~</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E6%8B%9F%E7%89%A9%E5%88%B0%E6%89%81%E5%B9%B3%EF%BC%8C%E7%95%8C%E9%9D%A2%E6%8A%8A%E9%87%8D%E9%87%8F%E6%90%AC%E5%88%B0%E4%BA%86%E5%93%AA%E9%87%8C"><span class="toc-number">1.</span> <span class="toc-text">从拟物到扁平，界面把重量搬到了哪里</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B0%E6%8B%9F%E6%80%81%E4%B8%8E%E7%8E%BB%E7%92%83%E6%8B%9F%E6%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E7%9C%8B%E7%9D%80%E9%83%BD%E3%80%8C%E8%BD%AF%E3%80%8D"><span class="toc-number">2.</span> <span class="toc-text">新拟态与玻璃拟态为什么看着都「软」</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B7%B7%E6%90%AD%E6%97%B6%EF%BC%8C%E8%AE%A9%E4%B8%8D%E5%90%8C%E5%B1%82%E5%90%84%E5%81%9A%E4%B8%80%E4%BB%B6%E4%BA%8B"><span class="toc-number">3.</span> <span class="toc-text">混搭时，让不同层各做一件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%8A%8A%E8%BF%99%E7%A7%8D%E5%AE%A1%E7%BE%8E%E5%88%A4%E6%96%AD%E8%AF%B4%E7%BB%99-AI"><span class="toc-number">4.</span> <span class="toc-text">怎么把这种审美判断说给 AI</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%93%AA%E4%BA%9B%E9%A3%8E%E6%A0%BC%E5%80%BC%E5%BE%97%E4%BB%8E%E5%8E%9F%E5%9E%8B%E9%87%8C%E6%B7%98%E6%B1%B0"><span class="toc-number">4.1.</span> <span class="toc-text">哪些风格值得从原型里淘汰</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A3%8E%E6%A0%BC%E4%BC%9A%E5%9B%9E%E6%BD%AE%EF%BC%8C%E4%BA%A7%E5%93%81%E8%BF%98%E5%BE%97%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E7%90%86%E7%94%B1"><span class="toc-number">4.2.</span> <span class="toc-text">风格会回潮，产品还得有自己的理由</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/9d21e43e/" title="UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass"><img src="/config/img/post/tech-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass"/></a><div class="content"><a class="title" href="/2026/12/9d21e43e/" title="UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass">UI 风格的演变与混搭｜从拟物、扁平到 Liquid Glass</a><time datetime="2026-12-10T10:31:08.000Z" title="发表于 2026-12-10 18:31:08">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/2412ad07/" title="真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去"><img src="/config/img/post/tech-cover.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去"/></a><div class="content"><a class="title" href="/2026/12/2412ad07/" title="真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去">真实界面拆解｜玻璃让内容延续，新拟态让控件像能按下去</a><time datetime="2026-12-10T10:31:08.000Z" title="发表于 2026-12-10 18:31:08">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/f213e9f7/" title="EDAS 入门（三）｜分批发布新版本，练习两种回滚"><img src="/config/img/post/edas-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="EDAS 入门（三）｜分批发布新版本，练习两种回滚"/></a><div class="content"><a class="title" href="/2026/11/f213e9f7/" title="EDAS 入门（三）｜分批发布新版本，练习两种回滚">EDAS 入门（三）｜分批发布新版本，练习两种回滚</a><time datetime="2026-11-30T08:07:35.000Z" title="发表于 2026-11-30 16:07:35">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/8a143eb9/" title="EDAS 入门（二）｜部署 Java 应用到 ACK，查看日志并扩容"><img src="/config/img/post/edas-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="EDAS 入门（二）｜部署 Java 应用到 ACK，查看日志并扩容"/></a><div class="content"><a class="title" href="/2026/11/8a143eb9/" title="EDAS 入门（二）｜部署 Java 应用到 ACK，查看日志并扩容">EDAS 入门（二）｜部署 Java 应用到 ACK，查看日志并扩容</a><time datetime="2026-11-30T08:07:34.000Z" title="发表于 2026-11-30 16:07:34">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/899012c3/" title="EDAS 入门（一）｜认识应用托管，选好 ECS 或 ACK"><img src="/config/img/post/edas-thumb.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="EDAS 入门（一）｜认识应用托管，选好 ECS 或 ACK"/></a><div class="content"><a class="title" href="/2026/11/899012c3/" title="EDAS 入门（一）｜认识应用托管，选好 ECS 或 ACK">EDAS 入门（一）｜认识应用托管，选好 ECS 或 ACK</a><time datetime="2026-11-30T08:07:33.000Z" title="发表于 2026-11-30 16:07:33">2026-11-30</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lz9527</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'lz1219/lz1219.github.io',
+      'data-repo-id': 'R_kgDOLF89GQ',
+      'data-category-id': 'DIC_kwDOLF89Gc4DCxq0',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><canvas class="fireworks" mobile="false"></canvas><script src="/js/custom/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="/pluginsSrc/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js?v=1.1.6"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/custom/pagefind-search.js?v=1"></script></div></div></body></html>
